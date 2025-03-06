@@ -504,6 +504,10 @@
         {
           "label": "Texto para como crear interacciones",
           "default": "Reproducir el video para comenzar a crear interacciones"
+        },
+        {
+          "label": "Label for captions turned off",
+          "default": "Off"
         }
       ]
     }

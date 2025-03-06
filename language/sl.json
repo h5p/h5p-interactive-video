@@ -504,6 +504,10 @@
         {
           "label": "Besedilo o načinu dodajanja interaktivnih elementov",
           "default": "Za dodajanje interakcij je treba predvajati videoposnetek"
+        },
+        {
+          "label": "Label for captions turned off",
+          "default": "Off"
         }
       ]
     }

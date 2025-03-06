@@ -504,6 +504,10 @@
         {
           "label": "Interakzioak sortzeko azalpen testua",
           "default": "Erreproduzitu bideoa elkarrekintzak sortzen hasteko"
+        },
+        {
+          "label": "Label for captions turned off",
+          "default": "Off"
         }
       ]
     }

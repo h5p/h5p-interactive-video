@@ -504,6 +504,10 @@
         {
           "label": "开始创建交互提示",
           "default": "播放视频以开始创建交互内容"
+        },
+        {
+          "label": "Label for captions turned off",
+          "default": "Off"
         }
       ]
     }

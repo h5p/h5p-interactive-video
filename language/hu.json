@@ -504,6 +504,10 @@
         {
           "label": "Felirat az interakciók létrehozásához",
           "default": "Az interakciók létrehozásához indítsa el a videó lejátszását"
+        },
+        {
+          "label": "Label for captions turned off",
+          "default": "Off"
         }
       ]
     }
