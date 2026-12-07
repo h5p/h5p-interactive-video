@@ -71,6 +71,20 @@
                   }
                 },
                 {
+                  "label": "Select default text track mode",
+                  "options": [
+                    {
+                      "label": "None"
+                    },
+                    {
+                      "label": "Automatic"
+                    },
+                    {
+                      "label": "Custom"
+                    }
+                  ]
+                },
+                {
                   "label": "Standard-Textspur",
                   "description": "Wenn das Feld leer gelassen wird oder keiner Spurbeschriftung entspricht, wird die erste Textspur verwendet."
                 }
@@ -504,6 +518,10 @@
         {
           "label": "Beschreibung, wie man Interaktionen erstellt",
           "default": "Spiele das Video ab, um mit dem Erstellen von Interaktionen zu beginnen"
+        },
+        {
+          "label": "Beschriftung für deaktivierte Untertitel",
+          "default": "Aus"
         }
       ]
     }
