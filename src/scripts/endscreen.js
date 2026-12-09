@@ -293,6 +293,7 @@ class Endscreen extends H5P.EventDispatcher {
     }
 
     this.parent.seek(time);
+    this.parent.timeUpdate(time);
     this.parent.toggleEndscreen(false);
   }
 
