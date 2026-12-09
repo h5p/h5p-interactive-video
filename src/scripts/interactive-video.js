@@ -1689,9 +1689,6 @@ InteractiveVideo.prototype.onBookmarkSelect = function ($bookmark, bookmark) {
 
   if (self.currentState !== H5P.Video.PLAYING) {
     $bookmark.mouseover().mouseout();
-    setTimeout(() => {
-      self.timeUpdate(self.video.getCurrentTime());
-    }, 0);
   }
 
   if (self.controls.$more.attr('aria-expanded') === 'true' && self.$container.hasClass('h5p-minimal')) {
@@ -1701,7 +1698,7 @@ InteractiveVideo.prototype.onBookmarkSelect = function ($bookmark, bookmark) {
     self.toggleBookmarksChooser(false);
   }
   self.video.play();
-  self.seek(bookmark.time);
+  self.seekAndSyncUI(bookmark.time);
 
   const l11yTime = InteractiveVideo.formatTimeForA11y(bookmark.time, self.l10n);
   setTimeout(() => self.read(`${self.l10n.currentTime} ${l11yTime}`), 150);
@@ -1718,9 +1715,6 @@ InteractiveVideo.prototype.onEndscreenSelect = function ($endscreenMarker, endsc
 
   if (self.currentState !== H5P.Video.PLAYING) {
     $endscreenMarker.mouseover().mouseout();
-    setTimeout(() => {
-      self.timeUpdate(self.video.getCurrentTime());
-    }, 0);
   }
 
   if (self.controls.$more.attr('aria-expanded') === 'true' && self.$container.hasClass('h5p-minimal')) {
@@ -1730,7 +1724,7 @@ InteractiveVideo.prototype.onEndscreenSelect = function ($endscreenMarker, endsc
     self.toggleEndscreensChooser(false);
   }
   self.video.play();
-  self.seek(endscreen.time);
+  self.seekAndSyncUI(endscreen.time);
 
   const l11yTime = InteractiveVideo.formatTimeForA11y(endscreen.time, self.l10n);
   setTimeout(() => self.read(`${self.l10n.currentTime} ${l11yTime}`), 150);
@@ -1966,10 +1960,7 @@ InteractiveVideo.prototype.attachControls = function ($wrapper) {
     self.controls.$rewind10 = self.createButton('rewind10', 'h5p-control', $left, function () {
       if (self.video.getCurrentTime() > 0) { // video will play otherwise
         var newTime = Math.max(self.video.getCurrentTime()-10, 0);
-        self.seek(newTime);
-        if (self.currentState === H5P.Video.PAUSED) {
-          self.timeUpdate(newTime);
-        }
+        self.seekAndSyncUI(newTime);
         if (self.currentState === H5P.Video.ENDED) {
           self.video.play();
         }
@@ -3768,6 +3759,19 @@ InteractiveVideo.prototype.seek = function (time = 0, options = {}) {
   this.maxTimeReached = Math.max(this.maxTimeReached, time);
   this.nextInteractionToShow = this.nextInteractionToHide = undefined; // Reset next interactions on seek
   this.video.seek(time);
+};
+
+/**
+ * Seek to a certain time and make sure all UI components are updated to reflect it.
+ * @param {number} time Time in seconds to seek to.
+ */
+InteractiveVideo.prototype.seekAndSyncUI = function (time) {
+  this.seek(time);
+
+  // While playing, the state change handler and the time update loop keep the UI in sync.
+  if (this.currentState !== H5P.Video.PLAYING) {
+    this.timeUpdate(time);
+  }
 };
 
 /**
