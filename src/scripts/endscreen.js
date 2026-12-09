@@ -190,7 +190,7 @@ class Endscreen extends H5P.EventDispatcher {
   injectCloseButton() {
     this.closeButton = new H5P.Components.Button({
       label: '',
-      'aria-label': this.parent.l10n.close,
+      ariaLabel: this.parent.l10n.close,
       styleType: 'secondary',
       icon: 'close',
       onClick: () => this.parent.toggleEndscreen(false)
